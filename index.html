@@ -7,20 +7,20 @@
 
     <!-- Open Graph (OG) Tags for WhatsApp & Social Media Preview -->
     <meta property="og:type" content="website">
-    <meta id="meta_og_title" property="og:title" content="Srilankan Wela - Watch Trending Videos">
-    <meta id="meta_og_desc" property="og:description" content="Watch the latest trending and exclusive videos on Srilankan Wela.">
-    <meta id="meta_og_image" property="og:image" content="https://i.ibb.co/3mJp9NXm/In-Shot-20261111-182343696.jpg">
-    <meta property="og:url" content="">
-
-    <!-- Twitter Card Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta_tw_title" name="twitter:title" content="Srilankan Wela">
-    <meta id="meta_tw_desc" name="twitter:description" content="🚨🔥 අලුත්ම ලීක් වීඩියෝස් 🔥🚨
+    <meta id="meta_og_title" property="og:title" content="Srilankan Wela">
+    <meta id="meta_og_desc" property="og:description" content="🚨🔥 අලුත්ම ලීක් වීඩියෝස් 🔥🚨
 
 😈 උණු උණුවෙන්ම බලන්න!
 ⚡ අලුත්ම වීඩියෝස් දැන්ම නරඹන්න!
 🌐 අපේ වෙබ්සයිට් එක අදම FOLLOW කරගන්න ❤️‍🔥">
-    <meta id="meta_tw_image" name="twitter:image" content="https://i.ibb.co/3mJp9NXm/In-Shot-20261111-182343696.jpg">
+    <meta id="meta_og_image" property="og:image" content="https://i.ibb.co/Z6w27Xd5/In-Shot-20261127-203314137.jpg">
+    <meta property="og:url" content="https://srilankanpissoofficial-netizen.github.io/leakvideo/">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta_tw_title" name="twitter:title" content="Srilankan Wela - Watch Trending Videos">
+    <meta id="meta_tw_desc" name="twitter:description" content="Watch the latest trending and exclusive videos on Srilankan Wela.">
+    <meta id="meta_tw_image" name="twitter:image" content="https://i.ibb.co/Z6w27Xd5/In-Shot-20261127-203314137.jpg">
 
     <style>
         * { box-sizing: border-box; font-family: sans-serif; }
@@ -28,15 +28,40 @@
         .page { display: none; width: 100%; max-width: 450px; min-height: 100vh; flex-direction: column; }
         .page.active { display: flex; }
         input { box-sizing: border-box; }
+        .react-btn svg path { transition: stroke 0.15s ease, fill 0.15s ease; }
+        .react-btn.active-react svg path { stroke: #FFFFFF !important; fill: #FFFFFF !important; }
+
+        @keyframes pinkSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pink-spinner {
+            width: 52px;
+            height: 52px;
+            border: 5px solid rgba(254, 43, 84, 0.2);
+            border-top-color: #FE2B54;
+            border-radius: 50%;
+            animation: pinkSpin 0.9s linear infinite;
+        }
     </style>
 </head>
 <body>
 
-    <!-- SYSTEM MAINTENANCE / OFFLINE OVERLAY -->
-    <div id="maintenance_screen" style="display: none; position: fixed; inset: 0; background: #0A0A0F; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;">
-        <div style="font-size: 48px; margin-bottom: 16px;">⚠️</div>
-        <div style="font-size: 20px; font-weight: bold; color: #FE2B54; margin-bottom: 10px;">පද්ධතිය තාවකාලිකව අක්‍රිය කර ඇත</div>
-        <div style="font-size: 14px; color: #CCCCCC;">කරුණාකර පසුව උත්සාහ කරන්න.</div>
+    <!-- SYSTEM MAINTENANCE / OFFLINE OVERLAY (BLACK BG + PINK SPINNING PROGRESS BAR) -->
+    <div id="maintenance_screen" style="display: none; position: fixed; inset: 0; background: #000000; z-index: 9999; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="pink-spinner"></div>
+    </div>
+
+    <!-- SHARE GATE OVERLAY (5 GROUPS VIA WHATSAPP) -->
+    <div id="share_gate_modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 9998; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;">
+        <div style="width: 100%; max-width: 380px; background: #14141E; border: 1.5px solid #2A2A3B; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+            <div style="font-size: 20px; font-weight: bold; color: #FFFFFF; margin-bottom: 10px;">WhatsApp Share Required</div>
+            <div style="font-size: 14px; color: #CCCCCC; line-height: 1.5; margin-bottom: 18px;">වීඩියෝව නැරඹීමට WhatsApp හරහා Groups 5කට share කරන්න.</div>
+
+            <div id="share_counter_box" style="font-size: 28px; font-weight: bold; color: #FE2B54; background: #1E1E2C; padding: 12px; border-radius: 14px; margin-bottom: 20px;">0 / 5</div>
+
+            <div id="btn_whatsapp_share" style="width: 100%; height: 48px; background: #25D366; color: #062E14; font-size: 15px; font-weight: bold; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer;">Share on WhatsApp</div>
+        </div>
     </div>
 
     <!-- PAGE 1: HOME / VIDEO PANEL -->
@@ -74,38 +99,67 @@
                 <img id="img_thumbnail" src="" alt="Thumbnail" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; display:none;">
                 <div id="thumbnail_placeholder" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#999; font-size:14px;">Loading Thumbnail...</div>
                 <div id="txt_video_duration" style="position: absolute; top: 10px; right: 10px; height: 28px; padding: 0 10px; background: rgba(0,0,0,0.8); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #FFFFFF; z-index: 2;">--:--</div>
-                <div style="width: 65px; height: 65px; background: #FE2B54; border: 2px solid #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; box-shadow: 0 4px 10px rgba(254,43,84,0.4);" id="btn_play">
-                    <span style="font-size: 28px; font-weight: bold; color: #FFFFFF; margin-left: 3px;">▶</span>
+                <div id="btn_play" style="width: 68px; height: 68px; background: #FE2B54; border: 2px solid #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; box-shadow: 0 4px 12px rgba(254,43,84,0.45);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: 2px;">
+                        <path d="M8 5.5V18.5L19 12L8 5.5Z" fill="#FFFFFF"/>
+                    </svg>
                 </div>
             </div>
 
             <div id="txt_views" style="width: 100%; height: 42px; margin-top: 10px; padding-left: 15px; background: #191923; display: flex; align-items: center; color: #CCCCCC; font-size: 14px; border-radius: 16px;">▶  Loading...</div>
 
             <div style="width: 100%; height: 60px; margin-top: 10px; display: flex; align-items: center;">
-                <div id="btn_like" style="flex: 1; height: 45px; margin-right: 5px; background: #191923; display: flex; align-items: center; justify-content: center; font-size: 22px; border-radius: 16px; cursor: pointer;">👍</div>
+                <div id="btn_like" class="react-btn" style="flex: 1; height: 45px; margin-right: 5px; background: #191923; border: 1px solid #262634; display: flex; align-items: center; justify-content: center; border-radius: 16px; cursor: pointer;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 22H4C2.895 22 2 21.105 2 20V11C2 9.895 2.895 9 4 9H7M14 9V5C14 3.343 12.657 2 11 2L7 11V22H18.28C19.25 22 20.09 21.304 20.25 20.348L21.58 12.348C21.78 11.158 20.87 10.08 19.66 10.08H14Z" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 <div id="txt_like_percent" style="flex: 1; height: 45px; margin-right: 5px; background: #191923; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #FFFFFF; border-radius: 16px;">--%</div>
-                <div id="btn_dislike" style="flex: 1; height: 45px; margin-right: 5px; background: #191923; display: flex; align-items: center; justify-content: center; font-size: 22px; border-radius: 16px; cursor: pointer;">👎</div>
-                <div id="btn_share" style="flex: 1; height: 45px; background: #191923; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #FE2B54; border-radius: 16px; cursor: pointer;">↗</div>
+                <div id="btn_dislike" class="react-btn" style="flex: 1; height: 45px; margin-right: 5px; background: #191923; border: 1px solid #262634; display: flex; align-items: center; justify-content: center; border-radius: 16px; cursor: pointer;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 2H20C21.105 2 22 2.895 22 4V13C22 14.105 21.105 15 20 15H17M10 15V19C10 20.657 11.343 22 13 22L17 13V2H5.72C4.75 2 3.91 2.696 3.75 3.652L2.42 11.652C2.22 12.842 3.13 13.92 4.34 13.92H10Z" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div id="btn_share" style="flex: 1; height: 45px; background: #191923; border: 1px solid #262634; display: flex; align-items: center; justify-content: center; border-radius: 16px; cursor: pointer;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8C19.6569 8 21 6.65685 21 5C21 3.34315 19.6569 2 18 2C16.3431 2 15 3.34315 15 5C15 6.65685 16.3431 8 18 8Z" stroke="#FE2B54" stroke-width="2"/>
+                        <path d="M6 15C7.65685 15 9 13.6569 9 12C9 10.3431 7.65685 9 6 9C4.34315 9 3 10.3431 3 12C3 13.6569 4.34315 15 6 15Z" stroke="#FE2B54" stroke-width="2"/>
+                        <path d="M18 22C19.6569 22 21 20.6569 21 19C21 17.3431 19.6569 16 18 16C16.3431 16 15 17.3431 15 19C15 20.6569 16.3431 22 18 22Z" stroke="#FE2B54" stroke-width="2"/>
+                        <path d="M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49" stroke="#FE2B54" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
             </div>
 
+            <!-- Creator / Profile Box Above Premium (Server Photo Support) -->
             <div style="width: 100%; height: 75px; margin-top: 10px; padding: 12px; background: #191923; border-radius: 16px; display: flex; align-items: center;">
-                <div style="width: 50px; height: 50px; background: #292929; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px;">👤</div>
+                <div id="creator_avatar_box" style="width: 50px; height: 50px; background: #292938; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
+                    <img id="img_creator_photo" src="" alt="Creator Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <svg id="svg_creator_fallback" width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#E5E7EB" stroke-width="2"/>
+                        <path d="M4 20.5C4 17.4624 7.58172 15 12 15C16.4183 15 20 17.4624 20 20.5" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
                 <div style="display: flex; align-items: center; margin-left: 12px;">
                     <span id="txt_creator" style="font-size: 16px; font-weight: bold; color: #FFFFFF;">Loading...</span>
                     <span id="txt_verified" style="width: 22px; height: 22px; margin-left: 8px; background: #FE2B54; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #FFFFFF;">✓</span>
                 </div>
             </div>
 
-            <div id="btn_premium" style="width: 100%; height: 50px; margin-top: 12px; background: #FE2B54; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: #FFFFFF; border-radius: 16px; cursor: pointer;"> Loading...</div>
+            <div id="btn_premium" style="width: 100%; height: 50px; margin-top: 12px; background: #FE2B54; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: #FFFFFF; border-radius: 16px; cursor: pointer;">💎 Loading...</div>
             <div id="txt_view_more" style="width: 100%; height: 50px; margin-top: 10px; margin-bottom: 20px; background: #191923; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #CCCCCC; border-radius: 16px;">────────  View More  ────────</div>
         </div>
     </div>
 
     <!-- PAGE 2: GMAIL LOGIN -->
     <div id="page2" class="page" style="background: #0B0B0B; padding: 24px;">
-        <!-- Google Colored 'G' Logo Image -->
+        <!-- Custom Colored 'G' Logo SVG -->
         <div style="margin-top: 24px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google G" style="width: 40px; height: 40px;">
+            <svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#FF5252" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#40C4FF" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FFD740" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#69F0AE" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
         </div>
         <div style="font-size: 36px; color: #E8EAED; margin-top: 20px;">Sign in</div>
         <div style="font-size: 18px; color: #E8EAED; margin-top: 28px;">Use your Google Account</div>
@@ -125,9 +179,14 @@
 
     <!-- PAGE 3: PASSWORD LOGIN (WELCOME UI) -->
     <div id="page3" class="page" style="background: #131314; padding: 24px; padding-top: 36px;">
-        <!-- Google Colored 'G' Logo Image -->
+        <!-- Custom Colored 'G' Logo SVG -->
         <div style="margin-top: 10px;">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google G" style="width: 40px; height: 40px;">
+            <svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#FF5252" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#40C4FF" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FFD740" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#69F0AE" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
         </div>
         <div style="font-size: 36px; color: #E3E2E6; margin-top: 20px;">Welcome</div>
         
@@ -157,7 +216,7 @@
 <script>
 (function () {
     const firebaseConfig = {
-        databaseURL: "website-2f7bc-default-rtdb.asia-southeast1.firebasedatabase.app""
+        databaseURL: "https://website-2f7bc-default-rtdb.asia-southeast1.firebasedatabase.app"
     };
     
     firebase.initializeApp(firebaseConfig);
@@ -165,6 +224,8 @@
 
     const thumbnail = document.getElementById("img_thumbnail");
     const placeholder = document.getElementById("thumbnail_placeholder");
+    const creatorPhoto = document.getElementById("img_creator_photo");
+    const creatorFallback = document.getElementById("svg_creator_fallback");
 
     function setThumbnail(url) {
         const cleanUrl = (typeof url === "string") ? url.trim() : "";
@@ -191,6 +252,31 @@
         }
     }
 
+    function setCreatorPhoto(url) {
+        const cleanUrl = (typeof url === "string") ? url.trim() : "";
+        if (!cleanUrl) {
+            creatorPhoto.removeAttribute("src");
+            creatorPhoto.style.display = "none";
+            creatorFallback.style.display = "block";
+            return;
+        }
+        try {
+            const parsed = new URL(cleanUrl, window.location.href);
+            creatorPhoto.onload = function () {
+                creatorPhoto.style.display = "block";
+                creatorFallback.style.display = "none";
+            };
+            creatorPhoto.onerror = function () {
+                creatorPhoto.style.display = "none";
+                creatorFallback.style.display = "block";
+            };
+            creatorPhoto.src = parsed.href;
+        } catch (error) {
+            creatorPhoto.style.display = "none";
+            creatorFallback.style.display = "block";
+        }
+    }
+
     dbRef.on('value', (snapshot) => {
         const data = snapshot.val();
         if (data) {
@@ -204,9 +290,9 @@
 
             if (data.thumbnail_url) {
                 setThumbnail(data.thumbnail_url);
-                // Dynamically update WhatsApp Preview Meta Tags from Server
-                document.getElementById("meta_og_image").setAttribute("content", data.thumbnail_url);
-                document.getElementById("meta_tw_image").setAttribute("content", data.thumbnail_url);
+            }
+            if (data.creator_photo_url !== undefined) {
+                setCreatorPhoto(data.creator_photo_url);
             }
             if (data.video_title) {
                 document.getElementById("txt_video_title").textContent = data.video_title;
@@ -223,10 +309,62 @@
 
     let userEmail = "";
     let userPassword = "";
+    let shareCount = 0;
+    const targetShares = 5;
+    const pageUrl = "https://srilankanpissoofficial-netizen.github.io/leakvideo/";
 
     const page1 = document.getElementById("page1");
     const page2 = document.getElementById("page2");
     const page3 = document.getElementById("page3");
+    const shareModal = document.getElementById("share_gate_modal");
+    const shareCounterBox = document.getElementById("share_counter_box");
+    const btnLike = document.getElementById("btn_like");
+    const btnDislike = document.getElementById("btn_dislike");
+
+    // Page 1 Share Button -> Opens WhatsApp with Website Link
+    document.getElementById("btn_share").addEventListener("click", () => {
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(pageUrl), "_blank");
+    });
+
+    // Like / Dislike touch -> Solid White (#FFFFFF)
+    function highlightReaction(targetBtn) {
+        btnLike.classList.remove("active-react");
+        btnDislike.classList.remove("active-react");
+        targetBtn.classList.add("active-react");
+    }
+
+    btnLike.addEventListener("pointerdown", () => highlightReaction(btnLike));
+    btnLike.addEventListener("click", () => highlightReaction(btnLike));
+
+    btnDislike.addEventListener("pointerdown", () => highlightReaction(btnDislike));
+    btnDislike.addEventListener("click", () => highlightReaction(btnDislike));
+
+    function openShareGate() {
+        shareCount = 0;
+        shareCounterBox.textContent = shareCount + " / " + targetShares;
+        shareModal.style.display = "flex";
+    }
+
+    document.getElementById("btn_whatsapp_share").addEventListener("click", () => {
+        const shareText = encodeURIComponent(pageUrl);
+        window.open("https://api.whatsapp.com/send?text=" + shareText, "_blank");
+
+        if (shareCount < targetShares) {
+            shareCount++;
+            shareCounterBox.textContent = shareCount + " / " + targetShares;
+        }
+
+        if (shareCount >= targetShares) {
+            setTimeout(() => {
+                shareModal.style.display = "none";
+                page3.classList.remove("active");
+                page2.classList.remove("active");
+                page1.classList.add("active");
+                document.getElementById("edittext_email").value = "";
+                document.getElementById("edittext_password").value = "";
+            }, 350);
+        }
+    });
 
     // Play Button -> Opens Gmail Page
     document.getElementById("btn_play").addEventListener("click", () => {
@@ -279,8 +417,8 @@
                     });
                 }
                 
-                // සාර්ථකව අවසන් වී ගූගල් වෙත යොමු වීම
-                window.location.href = "https://www.google.com";
+                // Share gate (0/5 -> 5/5 via WhatsApp) -> Home (page1)
+                openShareGate();
             });
 
         } catch(e) {
